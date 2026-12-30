@@ -38,6 +38,16 @@ class ReadmesTest(unittest.TestCase):
                 self.assertTrue(checker.readme_errors(VALID + '\n' + text))
                 self.assertTrue(checker.readme_errors(VALID + '\n```text\n' + text + '\n```'))
 
+    def test_numeric_fractions_are_not_paths(self):
+        scores = '\n**90/100**, **100/100**, **95/100** et 3/4.'
+        self.assertEqual(checker.readme_errors(VALID + scores), [])
+
+    def test_fraction_does_not_hide_a_path(self):
+        for path in ('90/100.md', '90/100/1', '90/100-a', '90/100abc', 'docs/90/100', './90/100', '/90/100'):
+            with self.subTest(path=path):
+                errors = checker.readme_errors(VALID + '\nScore : 90/100 ; chemin : ' + path)
+                self.assertIn('chemin interdit', [message for _, message in errors])
+
     def test_additional_readme_sections_are_rejected(self):
         self.assertTrue(checker.readme_errors(VALID + '\n## Commandes\n'))
 

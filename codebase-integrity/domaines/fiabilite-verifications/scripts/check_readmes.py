@@ -15,10 +15,12 @@ def readme_errors(text):
     lines = without_fences(clean).splitlines()
     original = clean.splitlines()
     # Le contenu interdit est vérifié aussi dans les exemples et commentaires.
+    # Une fraction isolée peut être suivie d’un point final, mais pas d’une extension.
+    fraction = r'\d+/\d+\.?(?![\w./-])'
     forbidden = (
         (r'!?\[[^\]\n]*\]\s*\(|\[[^\]\n]+\]\s*\[[^\]\n]*\]|^\s*\[[^\]]+\]:', 'lien Markdown interdit'),
         (r'(?:https?://|mailto:|www\.)\S+|<(?:a|img|link|iframe|source)\b', 'lien ou adresse interdit'),
-        (r'(?<![\w])(?:\.\.?/|~/|/[A-Za-z]|[A-Za-z]:[\\/])\S*|\b[\w.-]+/[\w./-]+', 'chemin interdit'),
+        (rf'(?<![\w])(?:\.\.?/|~/|/[A-Za-z0-9]|[A-Za-z]:[\\/])\S*|\b(?!{fraction})[\w.-]+/[\w./-]+', 'chemin interdit'),
         (r'\b[0-9a-f]{40,64}\b|\b\d{4}-\d{2}-\d{2}\b|\b(?:DEM|OPS|WEB|BFF|DOM|DASH)-\d+\b', 'trace temporaire interdite'),
         (r'\b(?:actuellement|à ce jour|pour le moment|non commit[ée]|en cours)\b|\b\d+\s+(?:tests?|fichiers?|suites?)\b', 'état ou décompte temporaire interdit'),
     )
