@@ -29,8 +29,14 @@ Le guide CI et les conventions infra distinguent déjà échecs techniques bloqu
 
 Une seule carte documentaire suffit. Ajouter des contrôles nécessiterait de modifier l’outillage et la CI, hors périmètre. Vérification Git ponctuelle : exiger le blob 3b6ebc4b1301848b6139a08717be55adf4553309 et aucun autre changement hors traces DEM-051. Toute différence impose une revue avant commit. Ni nouveau vérificateur ni test local ; CI GitHub et verdict humain distincts.
 
+## Correctif après revue de la CI
+
+Décision B : conserver le texte source et étendre le périmètre initial au vérificateur documentaire et à ses tests. Les fractions numériques isolées ne sont pas des chemins. Les règles de sécurité restent inchangées.
+
+Décision complémentaire : traiter dans cette même demande les 17 avis élevés de la webapp, sans exemption ni modification des seuils. Le périmètre inclut désormais le manifeste et le verrou Bun de la webapp.
+
 ## Matrice de réalisation
 
 | Carte | Couche | Dépendances | Couverture |
 | --- | --- | --- | --- |
-| [OPS-165](../tasks/OPS-165-conventions-webapp.md) | devops | Aucune | Reprise intégrale du README et vérification du périmètre |
+| [OPS-165](../tasks/OPS-165-conventions-webapp.md) | devops | Aucune | Reprise intégrale du README, vérification du périmètre et distinction entre fractions et chemins, correction des dépendances signalées |
